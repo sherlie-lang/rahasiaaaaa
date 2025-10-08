@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #001f3f, #003366);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(0, 40, 85, 0.9);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            max-width: 900px;
+            width: 100%;
+            border: 4px solid #4cc9f0;
+            position: relative;
+        }
+
+        .birthday-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 5em;
+            color: #4cc9f0;
+            text-shadow: 
+                0 0 20px #4cc9f0,
+                0 0 40px #4cc9f0,
+                0 0 60px #4cc9f0,
+                4px 4px 0 #0366d6;
+            margin-bottom: 40px;
+            animation: glow 2s ease-in-out infinite alternate;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 20px #4cc9f0,
+                    0 0 40px #4cc9f0,
+                    4px 4px 0 #0366d6;
+            }
+            to {
+                text-shadow: 
+                    0 0 30px #4cc9f0,
+                    0 0 60px #4cc9f0,
+                    0 0 80px #4cc9f0,
+                    4px 4px 0 #0366d6;
+            }
+        }
+
+        /* Cake Container with Animation */
+        .cake-container {
+            position: relative;
+            width: 400px;
+            height: 350px;
+            margin: 0 auto 50px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(0.5deg); }
+            50% { transform: translateY(-5px) rotate(-0.5deg); }
+            75% { transform: translateY(-8px) rotate(0.3deg); }
+        }
+
+        .cake {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 3-Tier Cake */
+        .cake-tier-1 {
+            width: 320px;
+            height: 90px;
+            background: #ff6b8b;
+            border: 4px solid #ff4757;
+            border-radius: 15px 15px 8px 8px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .cake-tier-2 {
+            width: 280px;
+            height: 80px;
+            background: #ff8fab;
+            border: 4px solid #ff6b8b;
+            border-radius: 12px 12px 6px 6px;
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .cake-tier-3 {
+            width: 240px;
+            height: 70px;
+            background: #ffb6c1;
+            border: 4px solid #ff8fab;
+            border-radius: 10px 10px 5px 5px;
+            position: absolute;
+            bottom: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        /* Cream Layers */
+        .cream-top {
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: #fff;
+            top: -10px;
+            left: 0;
+            border: 3px solid #ffeaa7;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .cream-middle {
+            position: absolute;
+            width: 100%;
+            height: 18px;
+            background: #fff;
+            top: -9px;
+            left: 0;
+            border: 3px solid #ffeaa7;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .cream-bottom {
+            position: absolute;
+            width: 100%;
+            height: 16px;
+            background: #fff;
+            top: -8px;
+            left: 0;
+            border: 3px solid #ffeaa7;
+            border-radius: 4px 4px 0 0;
+        }
+
+        /* Strawberries - MENEMPEL DI ATAS KUE */
+        .strawberry {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #ff4757;
+            border: 2px solid #ff2e4d;
+            z-index: 10;
+            border-radius: 50% 50% 60% 60%;
+        }
+
+        .strawberry::before {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 8px;
+            background: #2ed573;
+            top: -6px;
+            left: 8px;
+            border: 1px solid #26de81;
+            border-radius: 2px;
+        }
+
+        .strawberry::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            top: 6px;
+            left: 6px;
+            border-radius: 50%;
+            box-shadow: 
+                8px 0 #fff,
+                4px 4px #fff,
+                12px 4px #fff;
+        }
+
+        /* Candle - MENEMPEL DI TENGAH KUE ATAS */
+        .candle {
+            position: absolute;
+            width: 14px;
+            height: 70px;
+            background: linear-gradient(45deg, #ffd93d, #ffed4e);
+            bottom: 195px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid #ffc107;
+            z-index: 4;
+            border-radius: 4px;
+        }
+
+        /* Flame - TEPAT DI ATAS LILIN */
+        .flame {
+            position: absolute;
+            width: 18px;
+            height: 35px;
+            background: #ff9e00;
+            bottom: 230px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            border: 2px solid #ff7b00;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.8s infinite alternate;
+            box-shadow: 0 0 20px #ff9500, 0 0 40px #ff4500;
+        }
+
+        .flame::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd93d;
+            top: 6px;
+            left: 2px;
+            border-radius: 50%;
+        }
+
+        .flame.extinguished {
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+            animation: none;
+        }
+
+        .flame.extinguished::before {
+            display: none;
+        }
+
+        @keyframes flicker {
+            0% { 
+                transform: translateX(-50%) scaleY(1) rotate(-2deg);
+                background: #ff9e00;
+            }
+            50% { 
+                transform: translateX(-50%) scaleY(1.1) rotate(2deg);
+                background: #ffb142;
+            }
+            100% { 
+                transform: translateX(-50%) scaleY(0.9) rotate(-1deg);
+                background: #ff7b00;
+            }
+        }
+
+        /* Cake Decorations */
+        .decoration {
+            position: absolute;
+            z-index: 6;
+        }
+
+        .sprinkle {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .heart {
+            width: 16px;
+            height: 16px;
+            background: #ff6b8b;
+            transform: rotate(45deg);
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: #ff6b8b;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart::before {
+            top: -8px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: -8px;
+        }
+
+        .star {
+            width: 16px;
+            height: 16px;
+            background: #ffd93d;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        /* Buttons */
+        .btn-blow {
+            background: linear-gradient(45deg, #4cc9f0, #0366d6);
+            color: #001f3f;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.8em;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 15px;
+            cursor: pointer;
+            margin: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 10px 20px rgba(76, 201, 240, 0.3),
+                4px 4px 0 #0366d6;
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .btn-blow:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(76, 201, 240, 0.5),
+                6px 6px 0 #0366d6;
+        }
+
+        .btn-reset {
+            background: linear-gradient(45deg, #ffd93d, #ff9e00);
+            color: #001f3f;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.4em;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 8px 15px rgba(255, 217, 61, 0.3),
+                3px 3px 0 #ff9e00;
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 25px rgba(255, 217, 61, 0.4),
+                4px 4px 0 #ff9e00;
+        }
+
+        /* Message Box */
+        .message-box {
+            background: linear-gradient(135deg, #4cc9f0, #0366d6);
+            color: #001f3f;
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px auto;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(76, 201, 240, 0.5);
+            border: 4px solid #fff;
+            display: none;
+            animation: slideUp 0.5s ease-out;
+            position: relative;
+            z-index: 100;
+        }
+
+        .message-box h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+        }
+
+        .message-box p {
+            font-size: 1.3em;
+            line-height: 1.6;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Letter Icon */
+        .letter-icon {
+            background: linear-gradient(45deg, #ffd93d, #ff9e00);
+            color: #001f3f;
+            border: none;
+            padding: 25px;
+            font-size: 2em;
+            border-radius: 15px;
+            cursor: pointer;
+            margin: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 10px 20px rgba(255, 217, 61, 0.3),
+                4px 4px 0 #ff9e00;
+            animation: bounce 2s infinite;
+        }
+
+        .letter-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 
+                0 15px 30px rgba(255, 217, 61, 0.5),
+                6px 6px 0 #ff9e00;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2em;
+            color: #4cc9f0;
+            text-shadow: 
+                0 0 15px #4cc9f0,
+                3px 3px 0 #0366d6;
+            margin: 20px 0;
+        }
+
+        /* Overlay for message box */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: #4cc9f0;
+            opacity: 0;
+            pointer-events: none;
+            border: 1px solid #0366d6;
+        }
+
+        /* Smoke Effect */
+        .smoke {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #666;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay for message box -->
+    <div class="overlay" id="overlay">
+        <div class="message-box" id="message-box">
+            <button class="close-btn" onclick="closeMessage()">×</button>
+            <h3>🎊 Untuk Said 🎊</h3>
+            <p>Hi, it's me, Celi. Happy birthday! I hope everything you wish for will come true. My best prayers are always with you, Said. Good people will always be surrounded by good people too.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="birthday-text">🎂 HAPPY BIRTHDAY! 🎂</h1>
+        
+        <div class="cake-container">
+            <div class="cake">
+                <!-- Tier 1 (Bottom) -->
+                <div class="cake-tier-1">
+                    <div class="cream-bottom"></div>
+                </div>
+                
+                <!-- Tier 2 (Middle) -->
+                <div class="cake-tier-2">
+                    <div class="cream-middle"></div>
+                </div>
+                
+                <!-- Tier 3 (Top) -->
+                <div class="cake-tier-3">
+                    <div class="cream-top"></div>
+                </div>
+                
+                <!-- Strawberries - MENEMPEL DI ATAS KUE TIER 3 -->
+                <div class="strawberry" style="bottom: 195px; left: 30%;"></div>
+                <div class="strawberry" style="bottom: 190px; left: 50%;"></div>
+                <div class="strawberry" style="bottom: 195px; left: 70%;"></div>
+                
+                <!-- Candle - MENEMPEL DI TENGAH KUE ATAS -->
+                <div class="candle"></div>
+                <div class="flame" id="flame"></div>
+
+                <!-- Decorations - Sprinkles -->
+                <div class="sprinkle decoration" style="background: #4cc9f0; bottom: 50px; left: 30%;"></div>
+                <div class="sprinkle decoration" style="background: #ffd93d; bottom: 60px; left: 70%;"></div>
+                <div class="sprinkle decoration" style="background: #ff6b8b; bottom: 80px; left: 20%;"></div>
+                <div class="sprinkle decoration" style="background: #2ed573; bottom: 90px; left: 80%;"></div>
+                
+                <!-- Decorations - Hearts -->
+                <div class="heart decoration" style="bottom: 110px; left: 25%;"></div>
+                <div class="heart decoration" style="bottom: 120px; left: 75%;"></div>
+                
+                <!-- Decorations - Stars -->
+                <div class="star decoration" style="bottom: 140px; left: 35%;"></div>
+                <div class="star decoration" style="bottom: 150px; left: 65%;"></div>
+            </div>
+        </div>
+
+        <div id="blow-section">
+            <button class="btn-blow" onclick="blowCandle()">🎉 TIUP LILIN! 🎉</button>
+        </div>
+
+        <div id="success-section" class="hidden">
+            <p class="success-message">✨ SELAMAT! LILIN SUDAH DITIUP ✨</p>
+            <button class="letter-icon" onclick="showMessage()">💌</button>
+            <p style="color: #4cc9f0; margin-top: 10px;">Klik surat untuk membaca pesan</p>
+            <button class="btn-reset" onclick="resetCandle()">🕯️ NYALAKAN LAGI 🕯️</button>
+        </div>
+    </div>
+
+    <script>
+        let lilinMenyala = true;
+
+        function blowCandle() {
+            if (!lilinMenyala) return;
+            
+            lilinMenyala = false;
+            const flame = document.getElementById('flame');
+            
+            // Add blow animation to flame
+            flame.style.animation = 'none';
+            flame.classList.add('extinguished');
+            
+            // Create smoke particles
+            createSmokeEffect();
+            
+            // Show success message after delay
+            setTimeout(() => {
+                document.getElementById('blow-section').classList.add('hidden');
+                document.getElementById('success-section').classList.remove('hidden');
+                createConfetti();
+            }, 1000);
+        }
+
+        function resetCandle() {
+            lilinMenyala = true;
+            const flame = document.getElementById('flame');
+            
+            // Reset flame
+            flame.style.animation = 'flicker 0.8s infinite alternate';
+            flame.classList.remove('extinguished');
+            
+            // Show blow button again
+            document.getElementById('blow-section').classList.remove('hidden');
+            document.getElementById('success-section').classList.add('hidden');
+        }
+
+        function showMessage() {
+            document.getElementById('overlay').style.display = 'flex';
+            document.getElementById('message-box').style.display = 'block';
+            createConfetti();
+        }
+
+        function closeMessage() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('message-box').style.display = 'none';
+        }
+
+        function createSmokeEffect() {
+            const cakeContainer = document.querySelector('.cake-container');
+            
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const smoke = document.createElement('div');
+                    smoke.className = 'smoke';
+                    smoke.style.left = '50%';
+                    smoke.style.bottom = '230px';
+                    smoke.style.background = `hsl(${Math.random() * 30 + 200}, 10%, ${Math.random() * 20 + 40}%)`;
+                    
+                    cakeContainer.appendChild(smoke);
+                    
+                    // Animate smoke
+                    const duration = 1 + Math.random();
+                    smoke.style.animation = `floatUp ${duration}s ease-out forwards`;
+                    smoke.style.opacity = '1';
+                    
+                    // Remove smoke after animation
+                    setTimeout(() => {
+                        smoke.remove();
+                    }, duration * 1000);
+                }, i * 150);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#4cc9f0', '#0366d6', '#ffd93d', '#ff6b8b', '#2ed573'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '100vh';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (8 + Math.random() * 8) + 'px';
+                    confetti.style.height = (8 + Math.random() * 8) + 'px';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animate confetti
+                    const duration = 2 + Math.random() * 2;
+                    confetti.style.animation = `confettiFall ${duration}s ease-out forwards`;
+                    confetti.style.opacity = '1';
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, duration * 1000);
+                }, i * 100);
+            }
+        }
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% { 
+                    transform: translateX(-50%) translateY(0) scale(1); 
+                    opacity: 1; 
+                }
+                50% { 
+                    transform: translateX(-50%) translateY(-50px) scale(1.2); 
+                    opacity: 0.7; 
+                }
+                100% { 
+                    transform: translateX(-50%) translateY(-100px) scale(1.5); 
+                    opacity: 0; 
+                }
+            }
+            
+            @keyframes confettiFall {
+                0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Auto celebration on page load
+        window.addEventListener('load', () => {
+            setTimeout(createConfetti, 1000);
+        });
+
+        // Close message box when clicking outside
+        document.getElementById('overlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMessage();
+            }
+        });
+    </script>
+</body>
+</html>
